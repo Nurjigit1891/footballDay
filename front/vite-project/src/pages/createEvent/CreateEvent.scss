@@ -1,0 +1,517 @@
+.create-event {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  // Заголовок матча
+  .match-header {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 2rem;
+
+
+
+    h1 {
+      font-size: 2.5rem;
+      color: #1f2937;
+      margin: 0;
+      font-weight: 700;
+      color: rgb(6, 51, 255);
+
+      .score {
+        color: black !important;
+      }
+
+      .vs {
+        color: #667eea;
+        font-weight: 900;
+        margin: 0 1rem;
+      }
+    }
+
+    .game-info {
+      margin-top: 0.5rem;
+      color: #6b7280;
+      font-size: 1rem;
+    }
+  }
+
+  // Контейнер команд
+  .teams-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+
+    @media (max-width: 968px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Секция команды
+  .team-section {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      font-size: 1.5rem;
+      color: #1f2937;
+      margin: 0 0 1.5rem 0;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid #667eea;
+      font-weight: 700;
+    }
+
+    .players-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  // Карточка игрока
+  .player-card {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border-radius: 15px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      border-color: #667eea;
+    }
+
+    &.selected {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: #764ba2;
+      transform: translateY(-5px);
+
+      .player-avatar {
+        background: white;
+        color: #667eea;
+      }
+
+      .player-name {
+        color: white;
+        font-weight: 700;
+      }
+    }
+
+    .player-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .player-name {
+      font-size: 1rem;
+      color: #1f2937;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+  }
+
+  // Модальное окно
+  .event-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 25px;
+      padding: 2.5rem;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      h3 {
+        font-size: 1.75rem;
+        color: #1f2937;
+        margin: 0 0 1.5rem 0;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+
+        @media (max-width: 500px) {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .event-option {
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+          border-color: #667eea;
+        }
+
+        &.selected {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          border-color: #764ba2;
+          transform: translateY(-3px);
+
+          .event-icon {
+            transform: scale(1.2);
+          }
+
+          .event-label {
+            color: white;
+            font-weight: 700;
+          }
+        }
+
+        .event-icon {
+          font-size: 3rem;
+          transition: transform 0.3s ease;
+        }
+
+        .event-label {
+          font-size: 1.1rem;
+          color: #1f2937;
+          font-weight: 600;
+          transition: all 0.3s ease;
+        }
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 1rem;
+
+        button {
+          flex: 1;
+          padding: 1rem;
+          border: none;
+          border-radius: 12px;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+
+        .cancel-btn {
+          background: #e5e7eb;
+          color: #1f2937;
+
+          &:hover:not(:disabled) {
+            background: #d1d5db;
+            transform: translateY(-2px);
+          }
+        }
+
+        .submit-btn {
+          background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+          color: white;
+
+          &:hover:not(:disabled) {
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+  }
+
+  // История событий
+  .events-history {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    .events-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid #667eea;
+      flex-wrap: wrap;
+      gap: 1rem;
+
+      h3 {
+        font-size: 1.5rem;
+        color: #1f2937;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .finish-btn {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+
+        &:hover:not(:disabled) {
+          box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+          transform: translateY(-3px);
+        }
+
+        &:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .event-item {
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      border-radius: 15px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+
+      &:hover {
+        border-color: #667eea;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        transform: translateX(5px);
+      }
+
+      .event-icon-large {
+        font-size: 3rem;
+        flex-shrink: 0;
+      }
+
+      .event-details {
+        flex: 1;
+        min-width: 0;
+
+        .event-type {
+          font-size: 1.25rem;
+          color: #1f2937;
+          font-weight: 700;
+          margin-bottom: 0.25rem;
+        }
+
+        .event-player {
+          font-size: 1rem;
+          color: #6b7280;
+          font-weight: 500;
+
+          .team-badge {
+            color: #667eea;
+            font-weight: 600;
+          }
+        }
+      }
+
+      .event-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+
+        button {
+          width: 40px;
+          height: 40px;
+          border: none;
+          border-radius: 10px;
+          font-size: 1.25rem;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .edit-btn {
+          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+          color: white;
+
+          &:hover {
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+          }
+        }
+
+        .delete-btn {
+          background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+          color: white;
+
+          &:hover {
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+  }
+
+  // Пустое состояние
+  .empty-events {
+    background: white;
+    border-radius: 20px;
+    padding: 4rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    .empty-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    p {
+      font-size: 1.5rem;
+      color: #1f2937;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+
+    span {
+      font-size: 1rem;
+      color: #6b7280;
+    }
+  }
+
+  // Загрузка
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: white;
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    p {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+  }
+}
+
+.btns {
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btns button {
+  padding: 6px 14px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #d0d0d0;
+  background: #f8f8f8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btns button:hover {
+  background: #eaeaea;
+}
+
+.btns button:active {
+  background: #dcdcdc;
+  transform: scale(0.97);
+}
+
+.btns span {
+  color: #999;
+  font-size: 12px;
+  padding: 0 10px;
+  user-select: none;
+}
+
