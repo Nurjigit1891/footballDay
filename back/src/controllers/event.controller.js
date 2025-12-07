@@ -25,10 +25,19 @@ export const createEvent = async (req, res) => {
 // Массовое создание событий
 export const createEvents = async (req, res) => {
     const client = await pool.connect();
-    
-    try {
-        const { events } = req.body;
 
+    // Маппинг типа события на поле статистики игрока
+    const fieldMap = {
+        goal: 'scores',
+        assist: 'assists',
+        yellow_card: 'yellow_cards',
+        red_card: 'red_cards'
+    };
+ 
+    try {
+        const { events, players } = req.body;
+
+        
         if (!events || !Array.isArray(events) || events.length === 0) {
             return res.status(400).json({ error: 'Не переданы события' });
         }
@@ -38,21 +47,62 @@ export const createEvents = async (req, res) => {
 
         const createdEvents = [];
 
-        // Вставляем все события
+        // Вспомогательная функция для обновления статистики игрока
+        const updatePlayerStats = async (player_id, event_type) => {
+            const fieldToUpdate = fieldMap[event_type];
+            if (!fieldToUpdate) return; // если событие не влияет на статистику
+            await client.query(
+                `UPDATE players SET ${fieldToUpdate} = ${fieldToUpdate} + 1 WHERE id = $1`,
+                [player_id]
+            );
+        };
+
+
+        // Вспомогательная функция для обновление счета сыгранных матчей
+        const updatePlayedGames = async (players, game_id) => {
+            try {
+                const playerIds = players.map(p => p.id);
+                await client.query(
+                    `update players set played_games = played_games + 1 where id = ANY($1)`,
+                    [playerIds]
+                );
+
+                for(const player of players) {
+                    await client.query(`
+                        insert into player_games (player_id, game_id) values ($1, $2)
+                        on conflict (player_id, game_id) do nothing 
+                    `, [player.id, game_id]);
+                }
+
+
+            } catch (error) {
+                console.error('Ошибка обновления игр:', error);
+                throw error; // Не глушим ошибки!
+            }
+        }
+
+        await updatePlayedGames(players)
+        
+
+        // Основной цикл обработки событий
         for (const event of events) {
             const { game_id, player_id, event_type } = event;
 
-            const query = `
-                INSERT INTO events (game_id, player_id, event_type, event_time)
-                VALUES ($1, $2, $3, NOW())
-                RETURNING *
-            `;
+            // Вставляем событие
+            const { rows } = await client.query(
+                `INSERT INTO events (game_id, player_id, event_type, event_time)
+                 VALUES ($1, $2, $3, NOW())
+                 RETURNING *`,
+                [game_id, player_id, event_type]
+            );
+            createdEvents.push(rows[0]);
 
-            const result = await client.query(query, [game_id, player_id, event_type]);
-            createdEvents.push(result.rows[0]);
+            // Обновляем статистику игрока
+            await updatePlayerStats(player_id, event_type);
+
         }
 
-        // Подтверждаем транзакцию
+        // Коммитим транзакцию
         await client.query('COMMIT');
 
         res.status(201).json({
@@ -61,7 +111,6 @@ export const createEvents = async (req, res) => {
         });
 
     } catch (error) {
-        // Откатываем транзакцию при ошибке
         await client.query('ROLLBACK');
         console.error('Ошибка при создании событий:', error);
         res.status(500).json({ error: 'Ошибка сервера при создании событий' });
@@ -69,6 +118,7 @@ export const createEvents = async (req, res) => {
         client.release();
     }
 };
+
 
 export const getPlayersFromMatch = async (req, res) => {
     try {

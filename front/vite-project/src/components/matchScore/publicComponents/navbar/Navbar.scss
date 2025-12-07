@@ -1,0 +1,281 @@
+$text-color: #FCF7FF;
+$bg-color: #5863F8;
+$hover-bg: rgba(252, 247, 255, 0.1);
+$active-bg: rgba(252, 247, 255, 0.15);
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+.navbar {
+    // Прозрачный фон с эффектом стекла - будет виден фон Home
+    background: rgba(88, 99, 248, 1);
+    backdrop-filter: blur(0px) saturate(180%);
+    border-bottom: 2px solid rgba(252, 247, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 0.5s ease-out;
+
+    .navbarContainer {
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+
+            &:hover {
+                transform: scale(1.05);
+
+                .logoImg {
+                    border-color: #A6A6A6;
+                    transform: rotate(5deg);
+                }
+
+                .logoGlow {
+                    opacity: 1;
+                    animation: pulse 1.5s infinite;
+                }
+            }
+
+            .logoImgWrapper {
+                position: relative;
+                width: 70px;
+                height: 70px;
+
+                .logoImg {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 3px solid $text-color;
+                    transition: all 0.3s ease;
+                    position: relative;
+                    z-index: 2;
+                }
+
+                .logoGlow {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 80px;
+                    height: 80px;
+                    border-radius: 50%;
+                    background: radial-gradient(circle, rgba(252, 247, 255, 0.3) 0%, transparent 70%);
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                    z-index: 1;
+                }
+            }
+
+            .logoText {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                p {
+                    font-family: "PT Sans", sans-serif;
+                    color: $text-color;
+                    font-weight: 700;
+                    font-size: 32px;
+                    line-height: 1;
+                    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+                }
+
+                .logoSubtext {
+                    font-family: "Raleway", sans-serif;
+                    color: rgba(252, 247, 255, 0.9);
+                    font-size: 12px;
+                    font-weight: 400;
+                    letter-spacing: 1px;
+                }
+            }
+        }
+
+        .navs {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex: 1;
+            justify-content: center;
+            margin: 0 50px;
+
+            .nav {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                position: relative;
+                color: $text-color;
+                font-family: "Raleway", sans-serif;
+                font-size: 18px;
+                font-weight: 500;
+                cursor: pointer;
+                padding: 10px 16px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+                background: transparent;
+
+                &:hover {
+                    background: $hover-bg;
+                    transform: translateY(-2px);
+
+                    .navIcon {
+                        transform: rotate(10deg) scale(1.1);
+                    }
+
+                    &::before {
+                        transform: translateX(-50%) scaleX(1);
+                    }
+                }
+
+                &.active {
+                    background: $active-bg;
+                    box-shadow: 0 4px 15px rgba(252, 247, 255, 0.2);
+
+                    &::before {
+                        transform: translateX(-50%) scaleX(1);
+                    }
+                }
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%) scaleX(0);
+                    width: 80%;
+                    height: 3px;
+                    background: linear-gradient(90deg, transparent, $text-color, transparent);
+                    border-radius: 2px;
+                    transition: transform 0.3s ease;
+                }
+
+                .navIcon {
+                    transition: transform 0.3s ease;
+                }
+            }
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+
+            .profileBtn {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: $text-color;
+                font-size: 16px;
+                font-family: "Raleway", sans-serif;
+                font-weight: 600;
+                border: 2px solid $text-color;
+                border-radius: 12px;
+                padding: 12px 24px;
+                background: transparent;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(252, 247, 255, 0.3), transparent);
+                    transition: left 0.5s ease;
+                }
+
+                &:hover {
+                    background: $text-color;
+                    color: $bg-color;
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 20px rgba(252, 247, 255, 0.3);
+
+                    &::before {
+                        left: 100%;
+                    }
+                }
+
+                &:active {
+                    transform: translateY(0);
+                }
+            }
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 1200px) {
+    .navbar .navbarContainer {
+        padding: 20px 30px;
+
+        .navs {
+            gap: 25px;
+            margin: 0 30px;
+
+            .nav {
+                font-size: 16px;
+                padding: 8px 12px;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar .navbarContainer {
+        flex-direction: column;
+        gap: 20px;
+
+        .logo .logoText p {
+            font-size: 24px;
+        }
+
+        .navs {
+            margin: 0;
+            gap: 15px;
+
+            .nav {
+                padding: 8px;
+
+                span {
+                    display: none;
+                }
+            }
+        }
+    }
+}

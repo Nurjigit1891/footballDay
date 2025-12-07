@@ -1,0 +1,118 @@
+$bg-color: #5863F8;
+$text-color: #FCF7FF;
+
+.home {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #5863F8 0%, #4a54d8 100%);
+    width: 100%;
+    position: relative;
+    overflow-x: hidden;
+    
+    // Добавляем анимированный фон с паттерном
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            radial-gradient(circle at 20% 50%, rgba(252, 247, 255, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(252, 247, 255, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 40% 20%, rgba(252, 247, 255, 0.03) 0%, transparent 50%);
+        animation: floatingBackground 20s ease-in-out infinite;
+        pointer-events: none;
+    }
+    
+    // Добавляем паттерн в виде сетки (опционально)
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            linear-gradient(rgba(252, 247, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(252, 247, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+        opacity: 0.5;
+    }
+    
+    .homeContainer {
+        max-width: 1400px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 40px;
+        position: relative;
+        z-index: 1;
+
+        .mainNews {
+            display: flex;
+            gap: 30px; // Отступ между картинкой и текстом
+            align-items: flex-start; // Выравнивание по верху
+            margin-top: 40px;
+            
+            .imgBlock {
+                width: 65%; // Немного уменьшил
+                flex-shrink: 0; // ВАЖНО: не даёт блоку сжиматься
+                
+                img {
+                    width: 100%;
+                    height: auto;
+                    border-radius: 16px;
+                    object-fit: cover;
+                    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+                }
+            }
+
+            .textBlock {
+                width: 35%; // Остальное место для текста
+                flex-shrink: 0; // ВАЖНО: не даёт блоку сжиматься
+                
+                .newsTitle {
+                    h1 {
+                        color: $text-color;
+                        font-family: "PT Sans", sans-serif;
+                        font-size: 32px;
+                        margin-bottom: 15px;
+                        text-align: center;
+                    }
+                }
+
+                .newsDescription {
+                    p {
+                        color: #ffffff;
+                    }
+                }
+                
+            }
+        }
+    }
+}
+
+
+// Адаптивность
+@media (max-width: 1200px) {
+    .home .homeContainer {
+        max-width: 100%;
+        padding: 0 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .home .homeContainer {
+        padding: 0 20px;
+
+        .mainNews {
+            flex-direction: column; // На мобильных - вертикально
+            gap: 20px;
+
+            .imgBlock,
+            .textBlock {
+                width: 100%; // На весь экран
+            }
+        }
+    }
+}

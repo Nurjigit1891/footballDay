@@ -5,6 +5,7 @@ import matchRouter from './src/routes/match.routes.js';
 import teamRouter from './src/routes/team.routes.js';
 import gameRouter from './src/routes/game.routes.js';
 import eventRouter from './src/routes/event.routes.js';
+import statRouter from './src/routes/stat.routes.js'
 
 const PORT = process.env.PORT || 3000;
 
@@ -20,7 +21,8 @@ app.use('/players', playerRouter);
 app.use('/matches', matchRouter);
 app.use('/teams', teamRouter);
 app.use('/games', gameRouter);
-app.use('/events', eventRouter)
+app.use('/events', eventRouter);
+app.use('/stats', statRouter);
 
 app.get('/', (req,res) => {
     res.json({status: 'ok', timestamp: new Date().toISOString()});
